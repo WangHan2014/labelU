@@ -235,6 +235,7 @@ async def list_by(
     page: Union[int, None],
     size: int,
     sorting: Union[str, None],
+    states: Union[str, None],
     current_user: User,
 ) -> Tuple[List[SampleResponse], int]:
     if task_id is not None:
@@ -249,6 +250,7 @@ async def list_by(
         page=page,
         size=size,
         sorting=sorting,
+        states=states,
     )
 
     total = crud_sample.count(db=db, task_id=task_id)

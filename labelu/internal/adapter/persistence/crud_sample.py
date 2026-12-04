@@ -45,12 +45,20 @@ def list_by(
     page: Union[int, None],
     size: int,
     sorting: Union[str, None],
+    states: Union[str, None] = None,
 ) -> List[TaskSample]:
 
     # query filter
     query_filter = [TaskSample.deleted_at == None]
     if task_id:
         query_filter.append(TaskSample.task_id == task_id)
+    if states:
+        # allowlist: only known state names may reach the query
+        state_values = [
+            s.strip() for s in states.split(",") if s.strip() in SampleState.__members__
+        ]
+        # fail-closed: unknown/invalid names yield an empty IN-list, hence no rows
+        query_filter.append(TaskSample.state.in_(state_values))
 
     # case when for state enum
     whens = {state.value: index for index, state in enumerate(SampleState)}

@@ -90,6 +90,10 @@ async def list_by(
         pattern=r"^(annotated_count|state|inner_id|updated_at):(desc|asc)"
         r"(,(annotated_count|state|inner_id|updated_at):(desc|asc))*$",
     ),
+    states: Union[str, None] = Query(
+        default=None,
+        pattern=r"^(NEW|SKIPPED|DONE)(,(NEW|SKIPPED|DONE))*$",
+    ),
     authorization: HTTPAuthorizationCredentials = Security(security),
     db: Session = Depends(db_module.get_db),
     current_user: User = Depends(get_current_user),
@@ -113,6 +117,7 @@ async def list_by(
         page=page,
         size=size,
         sorting=sort,
+        states=states,
         current_user=current_user,
     )
 
